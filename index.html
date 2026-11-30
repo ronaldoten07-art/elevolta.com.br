@@ -1108,7 +1108,6 @@ html,body,.lp{background:#fff!important;color:#1f1033}
 .lp-back svg,button[aria-label*="oltar"] svg{color:#1f1033!important;stroke:#1f1033!important}
 .lp-of-cta,.lp-of-cta[style]{background:linear-gradient(135deg,#ff5c8a,#d3155a)!important;border:0!important;box-shadow:0 16px 30px -12px rgba(255,45,111,.7),inset 0 1px 0 rgba(255,255,255,.4)!important}
 .lp-of-cta,.lp-of-cta *{color:#fff!important}
-.lp-of-cta>i,.lp-of-cta>b,.lp-of-cta [class*="ic"]{background:rgba(255,255,255,.22)!important}
 .lp-stat,.lp-stat[style],.lp-comece,.lp-comece[style]{background:linear-gradient(180deg,#f3ecff,#fde8f0)!important;color:#1f1033!important}
 .lp-stat *,.lp-comece *{color:#1f1033!important;text-shadow:none!important}
 .lp-depos-sec,.lp-depos-sec[style]{background:#fff!important}
@@ -1191,8 +1190,8 @@ html,body,.lp{background:#fff!important;color:#1f1033}
       bridgeCta: 'Quero começar agora',
       cta: 'QUERO SER DESBLOQUEADA(O) AGORA',
       stat: 'Milhares de pessoas já foram desbloqueadas com esse método.',
-      ofTitle: 'Método <span class="lp-script">Mestre do Desbloqueio</span>',
-      ofMain: 'Método Mestre do Desbloqueio',
+      ofTitle: 'Método do Mestre <span class="lp-script">Desbloqueio Black</span>',
+      ofMain: 'Método do Mestre Desbloqueio Black',
       ofDesc: '',
       list: ['O segredo para fazê-lo(a) questionar a própria decisão de ter te bloqueado','Como agir diante do orgulho dele(a) sem correr atrás, implorar ou alimentar ainda mais o bloqueio','O que fazer agora para evitar atitudes que podem dificultar o desbloqueio','Como aliviar a angústia e saber exatamente como agir enquanto você continua bloqueada(o)','O que fazer quando ele(a) te desbloquear para retomar o contato sem cometer erros que podem afastá-lo(a) novamente','Garantia incondicional de 7 dias'],
       depos: [
@@ -1435,7 +1434,7 @@ html,body,.lp{background:#fff!important;color:#1f1033}
       <div class="co-order" id="co-order">
         <div class="co-order-row">
           <div>
-            <div class="co-order-name">Código da Reconquista</div>
+            <div class="co-order-name" id="coProdName">Código da Reconquista</div>
             <div class="co-order-meta">Acesso vitalício · 100% digital</div>
           </div>
           <div class="co-order-price" id="coOrderPrice">R$ 12<span>,90</span></div>
@@ -1520,7 +1519,7 @@ function valorFinal(){ return OFERTA.valor; }
 function pixFinal(){ return OFERTA.pix; }
 let OFERTA = OFERTAS.desconto;
 function setOferta(t){ OFERTA = OFERTAS[t]||OFERTAS.cheia; var op=document.getElementById('coOrderPrice'); if(op) op.innerHTML=OFERTA.priceHtml; var gv=document.getElementById('coGenVal'); if(gv) gv.textContent=OFERTA.genVal; }
-const PRODUTO = { nome: 'Código da Reconquista', get valor(){ return valorFinal(); } };
+const PRODUTO = { get nome(){ return window.SITUACAO_ATUAL==='bloqueou' ? 'Desbloqueio Black' : 'Código da Reconquista'; }, get valor(){ return valorFinal(); } };
 
 let canal = 'WhatsApp';
 let metodoPagamento = 'Pix';
@@ -1536,6 +1535,7 @@ function abrirWhatsDuvidas(){
 }
 
 function openCheckout(){
+  var pn=document.getElementById('coProdName'); if(pn) pn.textContent=PRODUTO.nome;
   $('nome').value = '';
   $('contatoWa').value = window.vkWaPref || '';
   $('formErr').style.display = 'none';
