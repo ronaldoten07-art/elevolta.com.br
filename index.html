@@ -1368,7 +1368,7 @@ body[data-sit="obsessao"] #lp-top .lp-cta::before{background-image:url("data:ima
   function quizSituacao(key){
     window.SITUACAO_ATUAL = key;
     document.body.setAttribute('data-sit', key);
-    try{ setOferta(key==='obsessao'?'obs':'desconto'); }catch(e){}
+    try{ aplicaPreco(key); setOferta(key==='obsessao'?'obs':'desconto'); }catch(e){}
     var s = SITUACOES[key];
     if(s){
       var h1 = document.getElementById('heroH1');
@@ -1391,7 +1391,9 @@ body[data-sit="obsessao"] #lp-top .lp-cta::before{background-image:url("data:ima
       if(ofDesc){ ofDesc.textContent = s.ofDesc || ''; ofDesc.style.display = s.ofDesc ? '' : 'none'; }
       var vkPo = document.querySelector('.lp-of-old'), vkPn = document.querySelector('.lp-of-new'), vkOff = document.querySelector('.lp-tk-off b');
       if(vkPo) vkPo.textContent = s.precoDe || 'R$ 99,90';
-      if(vkPn) vkPn.innerHTML = '<span class="rs">R$</span>' + (s.precoPor || '12<small>,90</small>');
+      if(vkPn) vkPn.innerHTML = '<span class="rs">R$</span>' + (s.precoPor || precoSmall(key));
+      var vkDe = parseFloat(String(s.precoDe || 'R$ 99,90').replace(/[^0-9,]/g,'').replace(',','.')), vkPct = Math.round((1 - parseFloat(PRECOS[key]||'12.90') / vkDe) * 100);
+      if(vkOff){ vkOff.innerHTML = vkPct + '%<i>OFF</i>'; if(vkOff.parentNode) vkOff.parentNode.setAttribute('aria-label', vkPct + '% de desconto'); }
       var list = document.getElementById('ofertaList');
       if(list){
         var vkCk = '<span class="vk-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sic4"></use></svg></span>';
@@ -1600,6 +1602,16 @@ const PIX_1990 = '00020126580014BR.GOV.BCB.PIX0136de85f8cf-01ba-49ce-b0b2-a2e641
 const OFERTAS = { obs:{valor:'R$ 19,90',num:19.90,pix:PIX_1990,priceHtml:'R$ 19<span>,90</span>',genVal:'R$ 19,90'}, cheia:{valor:'R$ 12,90',num:12.90,pix:PIX_5990,priceHtml:'R$ 12<span>,90</span>',genVal:'R$ 12,90'}, desconto:{valor:'R$ 12,90',num:12.90,pix:PIX_5990,priceHtml:'R$ 12<span>,90</span>',genVal:'R$ 12,90'} };
 function valorFinal(){ return (window.SITUACAO_ATUAL==='obsessao'?OFERTAS.obs:OFERTA).valor; }
 function pixFinal(){ return (window.SITUACAO_ATUAL==='obsessao'?OFERTAS.obs:OFERTA).pix; }
+const PIX_1290 = OFERTAS.desconto.pix;
+const PIX_999 = '00020126580014BR.GOV.BCB.PIX0136de85f8cf-01ba-49ce-b0b2-a2e641c1b22f52040000530398654049.995802BR5922Ronaldo da Cunha Silva6009SAO PAULO621405102ZEbjbljoC63049A12';
+const PIX_1490 = '00020126580014BR.GOV.BCB.PIX0136de85f8cf-01ba-49ce-b0b2-a2e641c1b22f520400005303986540514.905802BR5922Ronaldo da Cunha Silva6009SAO PAULO621405102ZEbjbljoC6304F428';
+const PRECOS = { bloqueou:'12.90', restauracao:'19.90', orgulhoso:'9.99', reconquistar:'14.90', obsessao:'19.90' };
+const PIXES = { '12.90':PIX_1290, '9.99':PIX_999, '14.90':PIX_1490, '19.90':PIX_1990 };
+function precoSmall(key){ var v=(PRECOS[key]||'12.90').split('.'); return v[0]+'<small>,'+v[1]+'</small>'; }
+function aplicaPreco(key){
+  var v=PRECOS[key]||'12.90', br=v.replace('.',','), pt=br.split(','), d=OFERTAS.desconto;
+  d.valor='R$ '+br; d.num=parseFloat(v); d.priceHtml='R$ '+pt[0]+'<span>,'+pt[1]+'</span>'; d.genVal=d.valor; d.pix=PIXES[v];
+}
 let OFERTA = OFERTAS.desconto;
 function setOferta(t){ if(window.SITUACAO_ATUAL==='obsessao') t='obs'; OFERTA = OFERTAS[t]||OFERTAS.cheia; var op=document.getElementById('coOrderPrice'); if(op) op.innerHTML=OFERTA.priceHtml; var gv=document.getElementById('coGenVal'); if(gv) gv.textContent=OFERTA.genVal; }
 const PRODUTO = { get nome(){ return window.SITUACAO_ATUAL==='obsessao' ? 'Atração Profunda' : (window.SITUACAO_ATUAL==='bloqueou' ? 'Desbloqueio Black' : 'Código da Reconquista'); }, get valor(){ return valorFinal(); } };
