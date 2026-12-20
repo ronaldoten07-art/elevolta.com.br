@@ -172,6 +172,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .fecho>.no{position:absolute;left:50%;top:-10px;margin-left:-10px;box-shadow:0 0 0 4px #f1f0f9}
 .fecho h2{font-size:28px;margin:0 -22px 12px;padding:30px 22px 24px;border-radius:30px 30px 0 0;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2))}
 .fecho .total{font-variant-numeric:lining-nums;font-family:var(--titulo);font-size:58px;line-height:1.1;margin-top:10px;white-space:nowrap}
+.fecho .total sup{font-size:.48em;font-weight:700;vertical-align:.95em;line-height:0;margin-left:2px}
 .fecho .total small{font-family:var(--texto);font-size:18px;font-weight:700;margin-right:5px;vertical-align:1.6em}
 .fecho .uma{color:var(--tinta-2);font-size:15px;margin-bottom:18px}
 .selo{margin-top:18px;background:var(--verde-claro);color:var(--tinta);border-radius:18px;padding:14px 16px;font-size:15.5px;line-height:1.45}
@@ -315,7 +316,7 @@ input[aria-invalid="true"]{border-color:var(--fio);background:#fff6f7}
       <div class="total"><small>R$</small><span data-preco></span></div>
       <p class="uma">uma vez só, no Pix</p>
       <button type="button" class="botao" id="ctaFim" data-comprar></button>
-      <p class="micro">É um conteúdo escrito, para ler no celular. Chega no seu WhatsApp depois que o Pix é confirmado.</p>
+      <p class="micro">Você recebe todas as instruções direto no seu WhatsApp.</p>
     </section>
   </div>
 </main>
@@ -563,6 +564,7 @@ function preencher(key){
   });
   todos('[data-produto]').forEach(function(e){ e.textContent = produto.nome; });
   todos('[data-preco]').forEach(function(e){ e.textContent = produto.preco; });
+  todos('.fecho .total [data-preco]').forEach(function(e){ var c = produto.preco.split(','); e.innerHTML = c[0] + ',<sup>' + c[1] + '</sup>'; });
   chegaMensagem();
 }
 
