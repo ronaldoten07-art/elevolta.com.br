@@ -146,7 +146,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .notif b span{font-weight:400;font-size:13px;color:var(--tinta-2)}
 .notif p{font-size:17.5px;margin-top:2px}
 .cena h1{font-size:clamp(28px,7.9vw,38px);margin-top:14px}
-.cena .lead{color:rgba(255,255,255,.9);margin:10px auto 20px;max-width:34ch;font-size:16.5px;line-height:1.5}
+.cena .lead{color:#fff;margin:14px auto 22px;max-width:32ch;font-size:18px;font-weight:600;line-height:1.45;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);border-radius:20px;padding:14px 18px;box-shadow:0 12px 30px -16px rgba(0,0,0,.55)}
+.cena .lead b{display:block;font-size:21px;font-weight:800;line-height:1.25;margin-bottom:4px;color:#ffe9a8}
+.cena .lead:empty{display:none}
 .cena .linha{font-size:14.5px;color:rgba(255,255,255,.86);margin-top:12px}
 .cena .linha b{color:#fff}
 .cena .botao{box-shadow:0 18px 34px -12px rgba(0,0,0,.55)}
@@ -306,7 +308,7 @@ input[aria-invalid="true"]{border-color:var(--fio);background:#fff6f7}
     <svg class="fio" aria-hidden="true"><path/></svg>
 
     <section class="bloco">
-      <h2>O que você desbloqueia</h2>
+      <h2 id="tituloLista"></h2>
       <ul class="lista" id="itens"></ul>
     </section>
 
@@ -441,43 +443,50 @@ var SITUACOES = {
   bloqueou:{p:'black', nome:'Mestre do Desbloqueio',
     msg:'Me desculpa por ter te bloqueado. Não paro de pensar em você.',
     h1:'Ele(a) te bloqueou? Isso não é o fim.',
-    lead:'A técnica Nº 1 para ser desbloqueada(o): o passo a passo, direto no seu WhatsApp assim que o Pix for confirmado.',
-    cta:'Quero reverter esse bloqueio', cta2:'Quero ser desbloqueada(o) agora',
+    lead:'A técnica Nº 1 para ser desbloqueada(o): você recebe o passo a passo do DESBLOQUEIO, direto no seu WhatsApp',
+    lista:'O passo a passo pra ser desbloqueada(o)',
+    cta:'Quero ser desbloqueada(o)', cta2:'Quero ser desbloqueada(o) agora',
     itens:['O segredo para fazê-lo(a) questionar a própria decisão de ter te bloqueado','Como agir diante do orgulho dele(a) sem correr atrás, implorar ou alimentar ainda mais o bloqueio','O que fazer agora para evitar atitudes que podem dificultar o desbloqueio','Como aliviar a angústia e saber exatamente como agir enquanto você continua bloqueada(o)','O que fazer quando ele(a) te desbloquear para retomar o contato sem cometer erros que podem afastá-lo(a) novamente']},
   restauracao:{p:'codigo', nome:'Mestre da Restauração',
     msg:'Eu não quero perder o que a gente tem. Vamos conversar?',
     h1:'Esse amor ainda não acabou. Vamos reacendê-lo.',
     lead:'Mágoa tem cura. Veja o caminho de volta.',
+    lista:'O passo a passo pra restaurar a relação',
     cta:'Quero restaurar a nossa relação', cta2:'Quero restaurar a nossa relação agora',
     itens:['Como reabrir o diálogo com ele(a) sem cobranças, discussões ou pressão','O que fazer para curar as mágoas e reconstruir a confiança aos poucos','Os erros que mais afastam e como evitá-los enquanto vocês se reaproximam','Como despertar de novo o carinho e o interesse que existiam entre vocês','Como manter a relação restaurada para que a história não se repita']},
   reconquistar:{p:'codigo', nome:'Plano de 7 Dias',
     msg:'Eu errei em te deixar ir. Posso te ver hoje?',
     h1:'Não importa se ele(a) está com outra(o).',
     lead:'A história de vocês é única e ainda não acabou.',
+    lista:'O passo a passo pra ter ele(a) de volta',
     cta:'Quero começar do jeito certo', cta2:'Quero ele(a) de volta pra mim',
     itens:['O plano completo de 7 dias, dia a dia, baseado em como a mente masculina/feminina realmente decide voltar','Os gatilhos certos pra cada fase, sem achismo, sem tentativa e erro','O script pronto pra cada momento da reconquista, palavra por palavra','Os sinais que mostram que ele(a) já está pensando em você de novo, antes mesmo de agir']},
   orgulhoso:{p:'codigo', nome:'Plano de 7 Dias',
     msg:'Chega de orgulho. Eu sinto sua falta. Vamos conversar?',
     h1:'O orgulho dele(a) é só uma máscara. Vamos derrubá-la.',
-    lead:'Sem implorar e sem briga: quebre esse orgulho.',
+    lead:'Sem implorar e sem briga, quebre esse orgulho.',
+    lista:'O passo a passo pra derrubar o orgulho dele(a)',
     cta:'Quero que ele(a) dê o primeiro passo', cta2:'Quero destruir o orgulho dele(a)',
     itens:['O comportamento e gatilhos certos para destruir o orgulho dele(a)','A técnica que faz ele(a) abaixar a guarda sem perceber que está cedendo','O gatilho que vira o orgulho masculino/feminino contra ele(a) mesmo(a), até ele(a) quebrar primeiro','Por que o orgulho dele(a) é só uma máscara, e o que fazer pra derrubá-la','O que fazer quando ele(a) finge indiferença, a maioria das pessoas cai nessa armadilha']},
   obsessao:{p:'atracao', nome:'Atração Profunda',
     msg:'Não consigo parar de pensar em você. Quando posso te ver?',
     h1:'A pessoa amada só vai pensar em você.',
     lead:'Torne-se inesquecível para quem você ama.',
+    lista:'O passo a passo da atração profunda',
     cta:'Quero descobrir como', cta2:'Quero me tornar inesquecível',
     itens:['A escuta de nível 3: o que faz alguém sentir que ninguém o(a) entende como você','O teste do eco: saiba se o interesse é real antes de dar o próximo passo','O jogo da perseguição e da fuga: por que um corre, o outro foge, e como sair dele','Seu plano, passo a passo, em 10 módulos']},
   foi_embora:{p:'codigo', nome:'Plano de 7 Dias',
     msg:'A casa ficou vazia sem você. Volta?',
     h1:'Ele(a) foi embora, mas não precisa ser para sempre.',
     lead:'O caminho exato para ele(a) voltar.',
+    lista:'O passo a passo pra ele(a) voltar',
     cta:'Quero ele(a) de volta', cta2:'Quero ele(a) de volta',
     itens:['O gatilho secreto que faz ele(a) sentir a sua falta: você vai mexer com a mente dele(a)','O modo de transformar a distância na sua maior aliada e fazer a saudade trabalhar a seu favor','A forma perfeita de agir quando ele(a) vier te procurar','O segredo pra nunca mais ser abandonada(o): é ele(a) quem vai ter medo de ser abandonado(a)']},
   outra:{p:'codigo', nome:'Plano de 7 Dias',
     msg:'Não é a mesma coisa sem ela(e). Eu errei com você.',
     h1:'Ele(a) está com outra(o). Isso vai mudar agora.',
     lead:'Faça ele(a) te comparar com ela(e) até a decisão ficar óbvia.',
+    lista:'O passo a passo pra ser a(o) escolhida(o)',
     cta:'Quero ser a(o) escolhida(o)', cta2:'Quero ele(a) de volta pra mim',
     itens:['O gatilho secreto que faz ele(a) lembrar de você e de tudo que viveram juntos: você vai mexer com a mente dele(a)','Ele(a) está cego(a): a forma de trazê-lo(a) de volta à realidade com um gatilho psicológico','A forma perfeita de agir quando ele(a) te procurar','Por que ele(a) te trocou e como nunca mais ser substituída(o): é ele(a) quem vai ter medo de ser trocado(a)']}
 };
@@ -549,7 +558,10 @@ function preencher(key){
   document.body.setAttribute('data-sit', key);
   $('oferta').className = 'oferta t-' + key;
   $('titulo').textContent = s.h1;
-  $('lead').textContent = s.lead;
+  $('tituloLista').textContent = s.lista;
+  var li = s.lead.indexOf(': ');
+  if(li > 0) $('lead').innerHTML = '<b></b><span></span>'; else $('lead').textContent = s.lead;
+  if(li > 0){ $('lead').querySelector('b').textContent = s.lead.slice(0,li); $('lead').querySelector('span').textContent = s.lead.charAt(li+2).toUpperCase() + s.lead.slice(li+3); }
   $('ctaTopo').textContent = s.cta;
   $('ctaFim').textContent = s.cta2;
   $('msg').textContent = s.msg;
@@ -581,7 +593,7 @@ function chegaMensagem(){
   clearTimeout(tMsg); relogio();
   var n = $('notif'), d = $('digitando');
   n.classList.remove('chegou'); d.hidden = calmo;
-  function chegou(){ d.hidden = true; n.classList.add('chegou'); }
+  function chegou(){ d.hidden = true; n.classList.add('chegou'); try{ if(navigator.vibrate) navigator.vibrate([180,90,180]); }catch(_){} }
   if(calmo) chegou(); else tMsg = setTimeout(chegou, 1300);
 }
 
