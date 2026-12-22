@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#19215a">
-<title>Código da Reconquista: clareza para quem foi deixada(o), ignorada(o) ou bloqueada(o)</title>
-<meta name="description" content="Foi bloqueada(o), ignorada(o) ou deixada(o)? Escolha a sua situação e descubra como agir.">
+<title>Bloqueada(o), ignorada(o) ou deixada(o)? O passo a passo chega no seu WhatsApp</title>
+<meta name="description" content="Escolha a sua situação e receba o passo a passo no WhatsApp em 1 minuto. R$ 9,99 no Pix, uma vez só. 7 dias de garantia.">
 <meta property="og:title" content="Qual é a mensagem que você quer receber?">
-<meta property="og:description" content="Escolha a sua situação e descubra como agir.">
+<meta property="og:description" content="Escolha a sua situação. O passo a passo certo chega no seu WhatsApp.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2319215a'/%3E%3Cpath d='M3 22C10 22 12 17 17 14c6-4 9 3 4 6s-9-4-3-8c4-2 7-2 11-3' fill='none' stroke='%23ff7488' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <!-- Microsoft Clarity -->
@@ -79,13 +79,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .t-outra{--c1:#6b35a8;--c2:#24185c;--ar:184,150,255}
 @keyframes aparece{from{opacity:0}to{opacity:1}}
 @keyframes desenha{to{stroke-dashoffset:0}}
-@keyframes brilho{0%,62%{left:-45%}100%{left:135%}}
+@keyframes brilho{0%,62%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(520%) skewX(-18deg)}}
 @keyframes boia{to{transform:translate(46px,-50px) scale(1.18)}}
 @keyframes entra{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 /* brilho que passa devagar no botão principal */
 .botao:not(.verde):not(.contorno){overflow:hidden}
-.botao:not(.verde):not(.contorno)::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-45%;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);animation:brilho 4.8s 1.6s ease-in-out infinite;pointer-events:none}
+.botao:not(.verde):not(.contorno)::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-120%) skewX(-18deg);animation:brilho 4.8s 1.6s ease-in-out 3;pointer-events:none}
 
 /* ═════ tela 1: situações ═════ */
 .quiz{position:relative;overflow:hidden;color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:26px;background:radial-gradient(90% 46% at 100% 0%,rgba(205,31,67,.38),transparent 70%),radial-gradient(90% 46% at 0% 100%,rgba(70,100,230,.34),transparent 70%),var(--noite)}
@@ -118,9 +118,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 
 /* ═════ tela 2: a mensagem ═════ */
 .oferta.entra .cena>.col{animation:entra .55s cubic-bezier(.2,.7,.2,1) both}
-.cena{position:relative;overflow:hidden;background:radial-gradient(135% 84% at 50% 0%,var(--c1) 0%,var(--c2) 54%,var(--noite) 100%);color:#fff;text-align:center;padding-bottom:34px;border-radius:0 0 34px 34px}
+.cena{position:relative;overflow:hidden;background:radial-gradient(90% 50% at 100% 8%,rgba(var(--ar,255,255,255),.3),transparent 70%),radial-gradient(135% 84% at 50% 0%,var(--c1) 0%,var(--c2) 54%,var(--noite) 100%);color:#fff;text-align:left;padding-bottom:34px;border-radius:0 0 34px 34px}
 .cena>.col{position:relative;z-index:1}
-.luz{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.2),rgba(255,255,255,0) 68%);animation:boia 9s ease-in-out infinite alternate}
+.luz{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.2),rgba(255,255,255,0) 68%);animation:boia 9s ease-in-out 2 alternate}
 .luz.a{width:320px;height:320px;left:-150px;top:60px}
 .luz.b{width:260px;height:260px;right:-110px;top:270px;animation-delay:-4s}
 .voltar{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding-right:12px;font-weight:600;font-size:15.5px}
@@ -130,7 +130,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .relogio time{display:block;font-family:var(--titulo);font-size:clamp(58px,18vw,76px);line-height:1;font-variant-numeric:lining-nums;text-shadow:0 10px 40px rgba(0,0,0,.25)}
 .relogio p{color:rgba(255,255,255,.9);font-size:15px;margin-top:2px}
 .avisos{position:relative;min-height:104px;margin-top:16px;text-align:left}
-.digitando{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;white-space:nowrap;background:rgba(255,255,255,.16);border-radius:999px;padding:9px 18px;font-size:14.5px;color:#fff}
+.digitando{position:absolute;left:0;top:22px;display:flex;align-items:center;gap:5px;white-space:nowrap;background:rgba(255,255,255,.16);border-radius:999px;padding:9px 18px;font-size:14.5px;color:#fff}
 .digitando i{width:6px;height:6px;border-radius:50%;background:#fff;animation:ponto 1s infinite}
 .digitando i:nth-child(2){animation-delay:.15s}
 .digitando i:nth-child(3){animation-delay:.3s}
@@ -154,7 +154,7 @@ html.trava,html.trava body{overflow:hidden!important;height:100%;touch-action:no
 .notif b span{font-weight:400;font-size:13px;color:var(--tinta-2)}
 .notif p{font-size:17.5px;margin-top:2px}
 .cena h1{font-size:clamp(28px,7.9vw,38px);margin-top:14px}
-.cena .lead{color:#fff;margin:14px auto 22px;max-width:32ch;font-size:18px;font-weight:600;line-height:1.45;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);border-radius:20px;padding:14px 18px;box-shadow:0 12px 30px -16px rgba(0,0,0,.55)}
+.cena .lead{color:#fff;margin:14px 0 22px;max-width:38ch;font-size:18px;font-weight:600;line-height:1.45;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);border-radius:20px;padding:14px 18px;box-shadow:0 12px 30px -16px rgba(0,0,0,.55)}
 .cena .lead b{display:block;font-size:21px;font-weight:800;line-height:1.25;margin-bottom:4px;color:#ffe9a8}
 .cena .lead:empty{display:none}
 .cena .linha{font-size:14.5px;color:rgba(255,255,255,.86);margin-top:12px}
@@ -178,7 +178,7 @@ html.trava,html.trava body{overflow:hidden!important;height:100%;touch-action:no
 .cadeado.on svg{stroke:#fff}
 .cadeado.on .alca{transform:translateY(-1px) rotate(30deg)}
 
-.fecho{position:relative;z-index:1;margin:78px 0 0 -46px;background:var(--branco);border-radius:30px;padding:0 22px 24px;text-align:center;box-shadow:0 34px 60px -36px rgba(25,33,90,.55)}
+.fecho{position:relative;z-index:1;margin:78px 0 0 -46px;background:var(--branco);border-radius:30px;padding:0 22px 24px;text-align:left;box-shadow:0 34px 60px -36px rgba(25,33,90,.55)}
 .fecho>.no{position:absolute;left:50%;top:-10px;margin-left:-10px;box-shadow:0 0 0 4px #f1f0f9}
 .fecho h2{font-size:28px;margin:0 -22px 12px;padding:30px 22px 24px;border-radius:30px 30px 0 0;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2))}
 .fecho .total{font-variant-numeric:lining-nums;font-family:var(--titulo);font-size:58px;line-height:1.1;margin-top:10px;white-space:nowrap}
@@ -245,9 +245,6 @@ input[aria-invalid="true"]{border-color:var(--fio);background:#fff6f7}
 .aviso{font-size:15px;font-weight:600;text-align:center;margin-top:12px;line-height:1.45}
 .folha .voltar{display:block;margin:10px auto 0;padding:0;text-decoration:underline;text-underline-offset:4px}
 .pilha{display:grid;gap:12px}
-.legal{z-index:60}
-.legal h3{font-size:19px;margin:22px 0 6px}
-.legal p{font-size:15.5px;color:var(--tinta-2);margin-bottom:8px}
 
 @media (min-width:700px){
   .folha{margin:auto;border-radius:30px}
@@ -259,10 +256,57 @@ input[aria-invalid="true"]{border-color:var(--fio);background:#fff6f7}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 }
+
+/* ═════ evolução v2 ═════ */
+.cred{display:flex;align-items:center;gap:8px;margin-top:clamp(14px,3vh,30px);font-size:13.5px;line-height:1.35;color:#c9cdf2}
+.cred i{width:8px;height:8px;border-radius:50%;background:#25d366;flex:none}
+.quiz h1{margin-top:10px}
+.quiz .sub{font-size:16px;max-width:40ch}
+.mais{display:block;margin:0 0 4px;padding:12px 4px;font-size:15px;font-weight:600;color:#c9cdf2;text-decoration:underline;text-underline-offset:4px}
+.nota{margin-top:auto;padding-top:22px;font-size:12.5px;line-height:1.5;color:rgba(201,205,242,.6)}
+.prova-g{margin-top:18px}
+.zap{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.zap .av{width:38px;height:38px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.zap .bal{flex:1;min-width:0;background:var(--branco);border:1px solid #e3e2f1;border-radius:4px 18px 18px 18px;padding:10px 14px 12px;box-shadow:0 8px 18px -16px rgba(25,33,90,.55)}
+.zap .bal b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
+.zap .bal b span{font-weight:400;color:var(--tinta-2)}
+.zap .bal p{font-size:16px;line-height:1.45;margin-top:3px}
+.quiz .zap .bal{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:none}
+.quiz .zap .bal b span{color:#c3c7ee}
+.pino{position:absolute;left:-42px;top:40px}
+.recebe{list-style:none;margin-top:18px}
+.recebe li{display:flex;gap:14px;align-items:center;margin-bottom:12px;padding:12px 14px;background:var(--branco);border:1px solid #e8e7f4;border-radius:20px;font-weight:600;font-size:16.5px;line-height:1.35;box-shadow:0 12px 24px -22px rgba(25,33,90,.5)}
+.recebe .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--rosa)}
+.recebe .ic svg{width:22px;height:22px;fill:none;stroke:var(--fio);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.recebe .zapi .ic{background:#25d366}
+.recebe .zapi .ic svg{fill:#fff;stroke:none}
+.recebe-nota{font-size:15.5px;color:var(--tinta-2);margin-top:4px;line-height:1.5}
+.hoje{margin-top:14px;font-size:16px;color:var(--tinta-2)}
+.hoje s{text-decoration-thickness:2px;text-decoration-color:var(--fio)}
+.fecho .prova-g{margin-top:22px;padding-top:18px;border-top:1px solid #eceaf6}
+.fim{padding-top:34px;padding-bottom:44px}
+.fim h2{font-size:clamp(24px,6.6vw,28px);margin-bottom:10px}
+.faq div{padding:13px 0;border-bottom:1px solid var(--linha)}
+.faq dt{font-weight:700;font-size:16.5px}
+.faq dd{color:var(--tinta-2);font-size:15.5px;margin-top:2px}
+.fim .botao{margin-top:24px}
+.escassez{font-size:14.5px;color:var(--tinta-2);margin-top:12px}
+.prova-g{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+.prova-g::-webkit-scrollbar{display:none}
+.prova-g .zap{flex:0 0 84%;scroll-snap-align:start;margin-bottom:0}
+.prova-g .zap .bal{align-self:stretch}
+#provaSit{margin-right:-22px;padding-right:22px}
+.fecho .prova-g{margin-left:-22px;margin-right:-22px;padding:18px 22px 4px;scroll-padding-left:22px}
+.botao.azul{background:#2a3688;box-shadow:0 14px 28px -16px rgba(25,33,90,.7)}
+.botao.azul.copiou{background:var(--verde);box-shadow:0 14px 28px -16px rgba(5,80,60,.7)}
+.pontos{display:flex;gap:6px;margin-top:10px}
+.pontos i{width:7px;height:7px;border-radius:50%;background:#c9cbe3;transition:background-color .25s,transform .25s}
+.pontos i.on{background:var(--fio);transform:scale(1.3)}
+.fecho .pontos{margin-top:8px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="laco" viewBox="0 0 32 22"><path d="M1 17C8 17 11 12 16 9c6-4 10 3 5 6s-10-4-4-8c4-2.500 9-3 14-4"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zapg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="laco" viewBox="0 0 32 22"><path d="M1 17C8 17 11 12 16 9c6-4 10 3 5 6s-10-4-4-8c4-2.500 9-3 14-4"/></symbol></svg>
 
 <div id="app">
 <noscript><p style="padding:18px;background:#ffe8eb;text-align:center">Ative o JavaScript para continuar.</p></noscript>
@@ -270,25 +314,25 @@ input[aria-invalid="true"]{border-color:var(--fio);background:#fff6f7}
 <!-- ═════ TELA 1: QUAL É A SUA SITUAÇÃO ═════ -->
 <main class="quiz" id="quiz">
   <svg class="enfeite" viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M4 104C52 104 66 80 92 62c34-24 60 12 30 30s-56-20-24-48c24-20 58-14 108-34"/></svg>
-  <div class="col topo">
-    <div class="marca"><svg aria-hidden="true"><use href="#laco"/></svg>Mestre da Reconquista</div>
-  </div>
+  <div class="col topo"><div class="marca"><svg aria-hidden="true"><use href="#laco"/></svg>Mestre da Reconquista</div></div>
   <div class="col">
+    <p class="cred"><i></i>2.437 pessoas já receberam o passo a passo no WhatsApp</p>
     <h1>Qual é a sua situação?</h1>
-    <p class="sub">Toque na que mais parece com a sua.</p>
+    <p class="sub">Toque na que mais parece com a sua. Em 1 minuto o passo a passo chega no seu WhatsApp.</p>
   </div>
   <div class="col">
     <div class="com-fio" id="fioQuiz">
       <svg class="fio" aria-hidden="true"><path/></svg>
       <ul class="opcoes">
-        <li><button type="button" class="t-bloqueou" data-s="bloqueou"><i class="no" data-knot></i><span><b>Quero ser desbloqueada(o)</b><small>Fui bloqueada(o) e não sei o que fazer</small></span><i class="seta"></i></button></li>
-        <li><button type="button" class="t-restauracao" data-s="restauracao"><i class="no" data-knot></i><span><b>Restauração do relacionamento</b><small>A relação esfriou ou ficou magoada</small></span><i class="seta"></i></button></li>
-        <li><button type="button" class="t-reconquistar" data-s="reconquistar"><i class="no" data-knot></i><span><b>Quero meu amor de volta</b><small>Acabou, e eu quero tentar de novo</small></span><i class="seta"></i></button></li>
-        <li><button type="button" class="t-orgulhoso" data-s="orgulhoso"><i class="no" data-knot></i><span><b>O orgulho dele(a) travou tudo</b><small>Ninguém dá o primeiro passo</small></span><i class="seta"></i></button></li>
-        <li><button type="button" class="t-obsessao" data-s="obsessao"><i class="no" data-knot></i><span><b>Quero me tornar inesquecível</b><small>Para uma atração mais profunda</small></span><i class="seta"></i></button></li>
+<li><button type="button" class="t-bloqueou" data-s="bloqueou"><i class="no" data-knot></i><span><b>Quero ser desbloqueada(o)</b><small>Ele(a) me bloqueou e eu não sei o que fazer.</small></span><i class="seta"></i></button></li>
+<li><button type="button" class="t-restauracao" data-s="restauracao"><i class="no" data-knot></i><span><b>Restauração do relacionamento</b><small>A gente esfriou e eu estou magoada(o).</small></span><i class="seta"></i></button></li>
+<li><button type="button" class="t-reconquistar" data-s="reconquistar"><i class="no" data-knot></i><span><b>Quero meu amor de volta</b><small>Acabou, mas eu ainda não consegui largar.</small></span><i class="seta"></i></button></li>
+<li><button type="button" class="t-orgulhoso" data-s="orgulhoso"><i class="no" data-knot></i><span><b>O orgulho dele(a) travou tudo</b><small>Nenhum de nós dá o primeiro passo.</small></span><i class="seta"></i></button></li>
+<li><button type="button" class="t-obsessao" data-s="obsessao"><i class="no" data-knot></i><span><b>Quero me tornar inesquecível</b><small>Quero que ele(a) só pense em mim.</small></span><i class="seta"></i></button></li>
       </ul>
     </div>
   </div>
+  <div class="col nota"><p>Pagamento único de R$ 9,99 no Pix · chega no WhatsApp · 7 dias de garantia</p></div>
 </main>
 
 <!-- ═════ TELA 2: A MENSAGEM E A OFERTA ═════ -->
@@ -308,27 +352,52 @@ input[aria-invalid="true"]{border-color:var(--fio);background:#fff6f7}
       <h1 id="titulo" tabindex="-1"></h1>
       <p class="lead" id="lead"></p>
       <button type="button" class="botao" id="ctaTopo" data-comprar></button>
-      <p class="linha"><b>R$ <span data-preco></span></b> no Pix. Chega no seu WhatsApp.</p>
+      <p class="linha"><b>R$ <span data-preco></span> no Pix.</b> Chega no seu WhatsApp em 1 minuto.</p>
     </div>
   </section>
 
   <div class="col jornada com-fio" id="fioOferta">
     <svg class="fio" aria-hidden="true"><path/></svg>
-
     <section class="bloco">
       <h2 id="tituloLista"></h2>
       <ul class="lista" id="itens"></ul>
     </section>
-
+    <section class="bloco">
+      <i class="no pino" data-knot></i>
+      <h2>Quem estava exatamente onde você está</h2>
+      <div class="prova-g" id="provaSit"></div>
+    </section>
+    <section class="bloco">
+      <i class="no pino" data-knot></i>
+      <h2>O que você recebe</h2>
+      <ol class="recebe">
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><span>1. Escolhe a sua situação</span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 9-7 9-7-9z"/></svg></span><span>2. Paga R$ <span data-preco></span> no Pix</span></li>
+        <li class="zapi"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zapg"/></svg></span><span>3. Recebe o passo a passo no WhatsApp em até 1 minuto</span></li>
+      </ol>
+      <p class="recebe-nota">É no WhatsApp. Não é e-mail, não tem senha, não tem app pra instalar.</p>
+    </section>
     <section class="fecho" id="fecho">
       <i class="no" data-knot></i>
       <h2 data-produto></h2>
+      <p class="hoje"><s>R$ 37</s> hoje</p>
       <div class="total"><small>R$</small><span data-preco></span></div>
       <p class="uma">uma vez só, no Pix</p>
       <button type="button" class="botao" id="ctaFim" data-comprar></button>
-      <p class="micro">Você recebe todas as instruções direto no seu WhatsApp.</p>
+      <p class="selo"><b>7 dias de garantia</b>7 dias pra pedir seu dinheiro de volta, sem conversa</p>
+      <p class="micro">Mais barato que um café. E ninguém fica sabendo que você comprou.</p>
+      <div class="prova-g" id="provaG2"></div>
     </section>
   </div>
+  <section class="col fim">
+    <h2>Antes de decidir</h2>
+    <dl class="faq">
+      <div><dt>Chega na hora mesmo?</dt><dd>Imediatamente após a identificação do pagamento.</dd></div>
+      <div><dt>Preciso instalar algo?</dt><dd>Não. Chega no WhatsApp que você já tem.</dd></div>
+    </dl>
+    <button type="button" class="botao" id="ctaFinal" data-comprar></button>
+    <p class="escassez">R$ 9,99 é preço de lançamento. Sobe sem aviso.</p>
+  </section>
 </main>
 
 <!-- ═════ RODAPÉ ═════ -->
@@ -344,7 +413,7 @@ input[aria-invalid="true"]{border-color:var(--fio);background:#fff6f7}
 <div class="compra" id="compra">
   <div class="col">
     <div><b data-produto></b><em>R$ <span data-preco></span></em> no Pix</div>
-    <button type="button" class="botao" data-comprar>Desbloquear</button>
+    <button type="button" class="botao" data-comprar>Quero receber</button>
   </div>
 </div>
 
@@ -365,16 +434,16 @@ input[aria-invalid="true"]{border-color:var(--fio);background:#fff6f7}
       <input type="text" id="nome" name="nome" autocomplete="given-name" enterkeyhint="next" placeholder="Informe seu nome">
       <label for="contatoWa">Seu WhatsApp</label>
       <input type="tel" id="contatoWa" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000">
-      <p class="vantagem"><b>Acesso liberado na hora</b>Assim que o pagamento for confirmado, chega no seu WhatsApp.</p>
+      <p class="vantagem"><b>Chega em até 1 minuto</b>Assim que o Pix for confirmado, o passo a passo chega no seu WhatsApp.</p>
       <p class="erro" id="erro" role="alert" hidden></p>
       <button type="submit" class="botao verde" id="toPayBtn">Ir para o pagamento &rarr;</button>
     </form>
 
     <div id="etapa2" hidden>
-      <button type="button" class="botao verde" id="genBtn">Gerar código Pix &middot; R$&nbsp;<span data-preco></span></button>
+      <button type="button" class="botao" id="genBtn">Gerar código Pix &middot; R$&nbsp;<span data-preco></span></button>
       <div id="pixPronto" hidden>
         <p class="como1"><i>1</i><span>Abra o app do seu banco em <b>Pix &rarr; Pix Copia e Cola</b></span></p>
-        <button type="button" class="botao verde" id="copyBtn">Copiar código Pix</button>
+        <button type="button" class="botao azul" id="copyBtn">Copiar código Pix</button>
         <p class="aviso" id="copiado" role="status" hidden>&#10003; Código copiado! Agora é só colar no app do seu banco.</p>
         <textarea class="codigo" id="codigo" readonly aria-label="Código Pix Copia e Cola" hidden></textarea>
         <p class="miudo"><button type="button" id="verCodigo">Ver o código</button></p>
@@ -386,44 +455,11 @@ input[aria-invalid="true"]{border-color:var(--fio);background:#fff6f7}
       <div class="feito">&#10003;</div>
       <h3 class="feito-t">Falta só o pagamento</h3>
       <p class="feito-p">Seu código Pix foi copiado. Abra o app do seu banco, escolha <b>Pix &rarr; Pix Copia e Cola</b>, cole o código e confirme.</p>
-      <p class="feito-p">Assim que o pagamento for confirmado, seu acesso chega no seu WhatsApp.</p>
+      <p class="feito-p">Assim que o Pix for confirmado, o passo a passo chega no seu WhatsApp.</p>
       <button type="button" class="botao verde" id="entendi">Entendi</button>
       <button type="button" class="voltar-dados" id="duvida">Pagou e não chegou? Fale com a gente no WhatsApp</button>
     </div>
-    <p class="confia">&#10003; Pagamento via Pix &nbsp;&middot;&nbsp; &#10003; Acesso por WhatsApp</p>
-  </div>
-</div>
-
-<!-- ═════ TERMOS ═════ -->
-<div class="veu legal" id="termos" hidden>
-  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="teTitulo">
-    <div class="folha-topo"><h2 id="teTitulo" tabindex="-1">Termos e reembolso</h2><button type="button" class="x" data-fechar aria-label="Fechar">×</button></div>
-    <h3>O que você compra</h3>
-    <p>Um conteúdo escrito sobre reconquista e relacionamento (Código da Reconquista, Mestre do Desbloqueio ou Atração Profunda), enviado em arquivo digital para ler no celular. Não é atendimento, consulta nem terapia.</p>
-    <p>Não há promessa de resultado: ninguém controla a decisão de outra pessoa.</p>
-    <h3>Preço, pagamento e entrega</h3>
-    <p>Pagamento único, somente por Pix, para Ronaldo da Cunha Silva. Depois da confirmação do Pix, o conteúdo é enviado no número informado.</p>
-    <h3>Reembolso em 7 dias</h3>
-    <p>Você pode desistir em até 7 dias depois de receber (artigo 49 do Código de Defesa do Consumidor). A devolução é integral, por Pix.</p>
-    <h3>Ajuda e reembolso</h3>
-    <p>Não chegou, ou quer o dinheiro de volta? <a href="https://wa.me/5524981517067?text=Oi!%20Preciso%20de%20ajuda%20com%20a%20minha%20compra." target="_blank" rel="noopener">Chame no (24) 98151-7067</a>, informando o nome e o número usados na compra.</p>
-    <h3>Uso e respeito</h3>
-    <p>O conteúdo é para uso pessoal, sem revenda. Nada nele autoriza insistência, perseguição ou contato com quem pediu para não ser procurado. Se a dor estiver grande demais, procure ajuda profissional. O CVV atende de graça pelo telefone 188, 24 horas.</p>
-  </div>
-</div>
-
-<!-- ═════ PRIVACIDADE ═════ -->
-<div class="veu legal" id="privacidade" hidden>
-  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="prTitulo">
-    <div class="folha-topo"><h2 id="prTitulo" tabindex="-1">Privacidade</h2><button type="button" class="x" data-fechar aria-label="Fechar">×</button></div>
-    <h3>Quem é responsável</h3>
-    <p>Ronaldo da Cunha Silva, responsável pelo Mestre da Reconquista. Contato: (24) 98151-7067.</p>
-    <h3>Quais dados e para quê</h3>
-    <p>Primeiro nome, número de telefone, a situação escolhida e o que foi pedido. Servem para confirmar o pagamento, enviar a compra, dar suporte e fazer reembolsos.</p>
-    <h3>Com quem os dados passam</h3>
-    <p>Web3Forms, que entrega o pedido ao responsável. Microsoft Clarity, que usa cookies e registra como a página é usada, com o conteúdo do formulário de compra mascarado. Não vendemos seus dados.</p>
-    <h3>Seus direitos (LGPD)</h3>
-    <p>Você pode pedir acesso, correção ou exclusão dos seus dados pelo contato acima. Guardamos os dados pelo tempo necessário para a entrega, o suporte e as obrigações legais.</p>
+    <p class="confia">&#10003; Pagamento via Pix &nbsp;&middot;&nbsp; &#10003; Entrega no WhatsApp</p>
   </div>
 </div>
 
@@ -499,6 +535,29 @@ var SITUACOES = {
     itens:['O gatilho secreto que faz ele(a) lembrar de você e de tudo que viveram juntos: você vai mexer com a mente dele(a)','Ele(a) está cego(a): a forma de trazê-lo(a) de volta à realidade com um gatilho psicológico','A forma perfeita de agir quando ele(a) te procurar','Por que ele(a) te trocou e como nunca mais ser substituída(o): é ele(a) quem vai ter medo de ser trocado(a)']}
 };
 
+var DEPOS = {"bloqueou": [["Patrícia G.", "Osasco", "Eu estava bloqueada a mais de 4 meses seguidos. Segui o passo a passo do desbloqueio e em 2 dias fui desbloqueada. Nem acreditei quando vi a notificação dele chegando."], ["Anderson M.", "Fortaleza", "Fiquei 2 semanas bloqueado por ela, achando que ia resolver sozinho. Fiz o desbloqueio do jeito certo e em 1 dia ela me desbloqueou e ainda mandou bom dia."], ["Camila R.", "Campo Grande", "Mais de 1 ano de bloqueio, e ele nem sabia que eu tinha tentado falar por outro número. Segui tudo o que o Mestre mandou e em menos de uma semana fui desbloqueada. Hoje ele responde em minutos."], ["Eduardo P.", "Natal", "Bloqueado no whats, no instagram e no telefone há 3 meses. O passo a passo me fez agir diferente de tudo que eu tinha tentado. Com 4 dias fui desbloqueado. Deu certo de verdade."], ["Aline M.", "Niterói", "3 dias depois ele me desbloqueou. Antes eu tinha mandado msg de outro jeito e ele nem abriu. Fiz igual tá escrito e deu certo."], ["Patrícia R.", "Contagem", "O que pegou pra mim foi parar de correr atrás. Ele desbloqueou e ainda pediu desculpa."], ["Jéssica L.", "Curitiba", "Recebi no whats na hora, li umas 3 vezes antes de mandar. Ele respondeu em 20 min depois de 2 semanas de bloqueio."]], "restauracao": [["Rafael", "Rio de Janeiro", "Minha esposa foi embora de casa e já estava até mesmo com outro. O Mestre me mostrou exatamente o que fazer, pois ela estava cega pelo orgulho. Hoje eu e minha esposa estamos juntos, com o casamento restaurado."], ["Rodrigo T.", "Porto Alegre", "Eu era o orgulhoso da história, de saco cheio e achando que tinha razão em tudo. Segui o que o Mestre mandou, passo por passo, e ela voltou a olhar pra mim do jeito de antes. Hoje a gente tá junto de novo."], ["Marcos A.", "Belo Horizonte", "Minha mulher saiu de casa dizendo que tava tudo acabado. Eu tava cego de orgulho, achando que ela que ia voltar pedindo. O Mestre abriu minha cabeça e me deu o caminho certo. Hoje ela tá de volta pra casa."], ["Fernanda L.", "Duque de Caxias", "Eu já tinha desistido por dentro, mas fingia que tava tudo bem. Fiz o que o Mestre falou, sem cobrar nada, sem discutir. Ele veio atrás sozinho. Relação restaurada."], ["Carlos E.", "Salvador", "Eu tava na casa da minha mãe achando que tinha acabado de verdade. O plano me fez calar o orgulho e agir do jeito certo. Hoje estamos de volta, e continuando o nosso casamento."], ["Renata S.", "Santo André", "A gente tava dormindo em quartos separados. Fiz o passo 2 e ele veio conversar comigo no mesmo dia."], ["Camila F.", "Goiânia", "Já eram 3 meses de mágoa. Não voltou do dia pro outro, mas voltou. Hoje dormimos juntos de novo."], ["Débora A.", "Belém", "Eu ia mandar textão, como sempre. O script me salvou de mim mesma."]], "reconquistar": [["Bruna T.", "Joinville", "Ele terminou por whats, sem coragem de falar na minha cara. Segui do dia 1 ao 7 e no sexto ele pediu pra me ver."], ["Larissa P.", "Ribeirão Preto", "Voltou dizendo que se arrependeu. Eu nem precisei pedir nada."], ["Michele C.", "Camaçari", "O que me surpreendeu foi o script. Falei quase igual e ele desarmou na hora."]], "orgulhoso": [["Karina O.", "Uberlândia", "Orgulhoso nível 40 dias sem falar comigo, mesmo querendo. No quarto dia do plano ele mandou oi."], ["Viviane M.", "Londrina", "Ele prefere perder a pessoa a dar o braço a torcer. Deu o braço."], ["Tatiane B.", "São Luís", "Não fui atrás e foi a melhor coisa que fiz. Ele veio. Com todo o orgulho junto, mas veio."]], "obsessao": [["Amanda V.", "Florianópolis", "Comecei a aplicar sem falar nada. Ele passou a puxar assunto todo dia e agora é ele que corre atrás."], ["Sofia G.", "Campinas", "O teste do eco me mostrou que ele só queria atenção. Parei de investir errado e ele sentiu na hora."], ["Isabela N.", "Recife", "Em duas semanas ele já me chamava pra sair e me apresentou pra irmã dele."]], "foi_embora": [["Rosana D.", "Betim", "Ele saiu de casa num sábado. Segui o primeiro passo e no domingo ele já mandava msg."], ["Fernanda Q.", "Caxias do Sul", "Fiquei 9 dias sem falar. Quando voltou, voltou com medo de me perder, igual tá escrito."], ["Luana E.", "Maceió", "Quem foi embora foi ele. Quem voltou pedindo foi ele também."]], "outra": [["Priscila H.", "Maringá", "Ele tava com outra há um mês. Não fui atrás dela, fui atrás dele do jeito certo. Terminou e voltou."], ["Juliana K.", "Santos", "Ele me comparava com ela em tudo, sempre a favor dela. Hoje ele fala que ela não sou eu."], ["Carol Y.", "Vitória", "Não foi rápido, foi 3 semanas. Mas foi certo: ele apareceu na minha porta."]]};
+var GLOBAL = [["Renata, 34", "", "Paguei 9,99 achando que vinha um texto genérico. Chegou no whats em 1 minuto, e era específico pra minha situação."], ["Michele, 41", "", "Já tinha feito terapia de casal. Isso me disse o que fazer na prática, na segunda-feira de manhã."]];
+function cartao(n,c,t){var d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('div'),h=document.createElement('b'),p=document.createElement('p');
+  d.className='zap'; a.className='av'; a.setAttribute('aria-hidden','true'); a.textContent=n.charAt(0); b.className='bal'; h.textContent=n;
+  if(c){ var x=document.createElement('span'); x.textContent=' · '+c; h.appendChild(x); }
+  p.textContent=t; b.appendChild(h); b.appendChild(p); d.appendChild(a); d.appendChild(b); return d; }
+function marca(el){ var c = el.children; if(!c.length) return; var w = c[0].offsetWidth + 10, i = Math.min(c.length - 1, Math.round(el.scrollLeft / w));
+  Array.prototype.forEach.call(el._pt.children, function(d, k){ d.classList.toggle('on', k === i); }); }
+function montaProva(el,arr){
+  el.innerHTML = ''; arr.forEach(function(x){ el.appendChild(cartao(x[0],x[1],x[2])); });
+  var pt = el._pt;
+  if(!pt){ pt = el._pt = document.createElement('div'); pt.className = 'pontos'; pt.setAttribute('aria-hidden','true'); el.parentNode.insertBefore(pt, el.nextSibling); }
+  pt.innerHTML = ''; arr.forEach(function(){ pt.appendChild(document.createElement('i')); });
+  el.scrollLeft = 0; marca(el);
+  if(!el._ev){
+    el._ev = 1;
+    el.addEventListener('scroll', function(){ marca(el); }, {passive:true});
+    ['touchstart','pointerdown','wheel'].forEach(function(n){ el.addEventListener(n, function(){ el._pausa = Date.now() + 9000; }, {passive:true}); });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(en){ el._ver = en[0].isIntersecting; }).observe(el);
+  }
+  clearInterval(el._t);
+}
+
 var $ = function(id){ return document.getElementById(id); };
 var todos = function(q){ return Array.prototype.slice.call(document.querySelectorAll(q)); };
 var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -510,7 +569,7 @@ function Fio(caixa){
   function desenhar(){
     var r = caixa.getBoundingClientRect();
     if(!r.height) return false;
-    pts = Array.prototype.map.call(caixa.querySelectorAll('[data-knot]'), function(el){
+    pts = Array.prototype.filter.call(caixa.querySelectorAll('[data-knot]'), function(el){ return el.getClientRects().length; }).map(function(el){
       var k = el.getBoundingClientRect();
       return {x:k.left + k.width/2 - r.left, y:k.top + k.height/2 - r.top, el:el};
     });
@@ -571,7 +630,7 @@ function preencher(key){
   if(li > 0) $('lead').innerHTML = '<b></b><span></span>'; else $('lead').textContent = s.lead;
   if(li > 0){ $('lead').querySelector('b').textContent = s.lead.slice(0,li); $('lead').querySelector('span').textContent = s.lead.charAt(li+2).toUpperCase() + s.lead.slice(li+3); }
   $('ctaTopo').textContent = s.cta;
-  $('ctaFim').textContent = s.cta2;
+  $('ctaFim').textContent = s.cta2; $('ctaFinal').textContent = s.cta2;
   $('msg').textContent = s.msg;
   $('itens').innerHTML = '';
   s.itens.forEach(function(t){
@@ -585,6 +644,7 @@ function preencher(key){
   todos('[data-produto]').forEach(function(e){ e.textContent = produto.nome; });
   todos('[data-preco]').forEach(function(e){ e.textContent = produto.preco; });
   todos('.fecho .total [data-preco]').forEach(function(e){ var c = produto.preco.split(','); e.innerHTML = c[0] + ',<sup>' + c[1] + '</sup>'; });
+  montaProva($('provaSit'), DEPOS[key]);
   chegaMensagem();
 }
 
@@ -629,7 +689,7 @@ function mostrarTela(estado){
 }
 
 /* ═════════ FOLHAS ═════════ */
-var FOLHAS = ['checkout','termos','privacidade'], abertas = [], timers = {};
+var FOLHAS = ['checkout'], abertas = [], timers = {};
 function mostrarFolhas(estado){
   var pilha = estado.o || [];
   FOLHAS.forEach(function(id){
@@ -681,7 +741,7 @@ function etapa(n){
 function limpaPix(){
   $('genBtn').hidden = false; $('pixPronto').hidden = true; $('copiado').hidden = true;
   $('codigo').hidden = true; $('verCodigo').hidden = false;
-  $('copyBtn').textContent = 'Copiar código Pix';
+  $('copyBtn').textContent = 'Copiar código Pix'; $('copyBtn').classList.remove('copiou');
 }
 function abrirCheckout(botao){
   voltaFoco = botao;
@@ -741,6 +801,7 @@ function mostraCodigo(){
 }
 function resultadoCopia(ok){
   if(ok){
+    $('copyBtn').classList.add('copiou');
     $('copyBtn').textContent = '✓ Código copiado!'; $('copiado').hidden = false;
     setTimeout(function(){ if(!$('etapa2').hidden){ etapa(3); } }, 900);
   } else { mostraCodigo(); $('copiado').textContent = 'Segure o código abaixo e copie.'; $('copiado').hidden = false; }
@@ -749,7 +810,7 @@ $('verCodigo').addEventListener('click', mostraCodigo);
 $('corrigir').addEventListener('click', function(){ limpaPix(); etapa(1); });
 $('entendi').addEventListener('click', function(){ var f = document.querySelector('#checkout [data-fechar]'); if(f) f.click(); });
 $('duvida').addEventListener('click', function(){
-  window.open('https://wa.me/5524981517067?text=' + encodeURIComponent('Oi! Fiz o Pix e quero ajuda com o meu acesso.'), '_blank');
+  window.open('https://wa.me/5524981517067?text=' + encodeURIComponent('Oi! Fiz o Pix e quero ajuda com o meu passo a passo.'), '_blank');
 });
 function copiaAntiga(texto){
   var ta = document.createElement('textarea'), ok = false;
@@ -833,12 +894,6 @@ $('btVoltar').addEventListener('click', function(){
   else { var e = {v:'quiz', n:0}; history.replaceState(e, ''); aplicar(e); }
 });
 todos('[data-comprar]').forEach(function(b){ b.addEventListener('click', function(){ abrirCheckout(b); }); });
-todos('[data-legal]').forEach(function(b){
-  b.addEventListener('click', function(){
-    if(!abertas.length) voltaFoco = b;
-    avancar({o:(estado.o || []).concat(b.getAttribute('data-legal'))});
-  });
-});
 todos('[data-fechar]').forEach(function(b){ b.addEventListener('click', fecharTopo); });
 FOLHAS.forEach(function(id){
   var el = $(id), baixo = null;
@@ -868,9 +923,9 @@ var hash = location.hash.slice(1).toLowerCase();
 if(!q) q = hash;
 var chave = MAPA[q.toLowerCase().replace(/[^a-z_]/g,'')];
 if(chave) estado = {v:'oferta', s:chave, n:0};
+montaProva($('provaG2'), GLOBAL);
 try{ history.replaceState(estado, ''); }catch(_){}
 aplicar(estado);
-if(hash === 'termos' || hash === 'privacidade') avancar({o:[hash]});
 
 function primeiroFio(){ if(telaAtual === 'quiz') fioQuiz.tecer(); else refazFio(); }
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(primeiroFio); else window.addEventListener('load', primeiroFio);
